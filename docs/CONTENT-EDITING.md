@@ -122,6 +122,25 @@ The important fields:
 - `capacity` — a number, or `null` for no limit.
 - `rsvpOpen` — `true` or `false`. No quote marks around these two words.
 
+### Add photographs from Google Drive
+
+Photographs live in the trustees' Drive folder, not in the website. The site
+stores only the file IDs and fetches the pictures itself.
+
+1. Put the photos in a Drive folder and set it to **Anyone with the link can view**.
+2. Open `https://drive.google.com/embeddedfolderview?id=THE_FOLDER_ID#list`
+   in a browser. That page lists every file with its ID.
+3. Add a new album to `content/data/gallery.json`, copying the shape of an
+   existing one. Each photo is just `{ "id": "THE_FILE_ID" }`.
+
+Two things worth knowing:
+
+- **Videos are skipped.** The current folders contain 26 `.MOV` files
+  alongside the photographs. Phone videos run to tens of megabytes each and
+  would make the page unusable on a phone; they are left out deliberately.
+- **Nothing is copied into the website.** If a photo is removed from Drive,
+  or the folder stops being shared, it disappears from the site too.
+
 ### Upload a PDF or audio file
 
 1. Put the file in `public/library/`.

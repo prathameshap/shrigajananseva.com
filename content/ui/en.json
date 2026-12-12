@@ -4,7 +4,6 @@
     "tagline": "Bay Area, California",
     "defaultDescription": "Shri Gajanan Seva is a 501(c)(3) non-profit in the Bay Area, California, rooted in the teachings of Shri Gajanan Maharaj of Shegaon. Daily seva, utsav, and community service."
   },
-
   "nav": {
     "home": "Home",
     "about": "About",
@@ -21,9 +20,9 @@
     "openMenu": "Open menu",
     "skipToContent": "Skip to main content",
     "breadcrumb": "Breadcrumb",
-    "youAreHere": "You are here"
+    "youAreHere": "You are here",
+    "gallery": "Photographs"
   },
-
   "navGroups": {
     "aboutSgs": "Shri Gajanan Seva, Bay Area",
     "maharaj": "Shri Gajanan Maharaj, Shegaon",
@@ -42,7 +41,6 @@
     "contact": "Contact us",
     "newsletter": "Newsletter"
   },
-
   "common": {
     "readMore": "Read more",
     "learnMore": "Learn more",
@@ -72,7 +70,6 @@
     "themeDark": "Dark",
     "themeSystem": "System"
   },
-
   "home": {
     "heroEyebrow": "Shri Gajanan Seva · Bay Area, California",
     "heroTitle": "Gan Gan Ganat Bote",
@@ -96,7 +93,6 @@
     "welcomeTitle": "New here?",
     "welcomeBody": "Everyone is welcome, whatever your background or familiarity. Here is what to expect on your first visit."
   },
-
   "visit": {
     "title": "Visit the mandir",
     "hours": "Darshan hours",
@@ -115,7 +111,6 @@
     "mapLabel": "Map showing the location of Shri Gajanan Seva",
     "mapFallback": "Interactive map could not be loaded. Use the directions link below."
   },
-
   "dailySeva": {
     "title": "Daily Seva",
     "intro": "Seva is offered every day, in person at the mandir and online on Zoom. You are welcome to join any part of it.",
@@ -131,7 +126,6 @@
     "jaapTitle": "Nam Jaap",
     "jaapBody": "Gan Gan Ganat Bote — the nam given by Maharaj himself."
   },
-
   "occasions": {
     "title": "Occasions",
     "intro": "Utsav, monthly upasana and seva drives through the year.",
@@ -158,7 +152,6 @@
     "spotsLeft": "{count} places left",
     "registrationClosed": "Registration closed"
   },
-
   "library": {
     "title": "Library",
     "intro": "Texts, audio, video and newsletters — everything in one place, in both English and Marathi where available.",
@@ -173,7 +166,6 @@
     "duration": "Duration",
     "published": "Published"
   },
-
   "getInvolved": {
     "title": "Get Involved",
     "intro": "The mandir runs entirely on volunteer seva. There is a place for every skill and every amount of time.",
@@ -181,7 +173,6 @@
     "studentsTitle": "Student service hours",
     "studentsIntro": "High school students earn verified community service hours through seva at the mandir."
   },
-
   "donate": {
     "title": "Donate",
     "intro": "Shri Gajanan Seva is a registered 501(c)(3) non-profit. Donations are tax-deductible to the extent permitted by law.",
@@ -208,7 +199,6 @@
     "mailingAddress": "Mailing address",
     "receiptNote": "A receipt is emailed for every gift. Annual consolidated statements are available in your account."
   },
-
   "connect": {
     "title": "Connect",
     "intro": "Choose how you would like to hear from us.",
@@ -238,7 +228,6 @@
     "invalidEmail": "Please enter a valid email address.",
     "fieldRequired": "This field is required."
   },
-
   "portal": {
     "title": "My Account",
     "signIn": "Sign in",
@@ -277,7 +266,6 @@
     "demoBanner": "Demonstration mode — this account uses sample data. No real information is stored.",
     "demoBannerCta": "What does this mean?"
   },
-
   "legal": {
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
@@ -285,7 +273,6 @@
     "privacyChoices": "Your Privacy Choices",
     "lastUpdated": "Last updated {date}"
   },
-
   "footer": {
     "explore": "Explore",
     "participate": "Participate",
@@ -296,7 +283,6 @@
     "copyright": "© {year} Shri Gajanan Seva. All rights reserved.",
     "builtNote": "Seva offered at the feet of Shri Gajanan Maharaj."
   },
-
   "errors": {
     "notFoundTitle": "This page could not be found",
     "notFoundBody": "The page you are looking for may have moved when the site was rebuilt. Try one of the links below.",
@@ -305,7 +291,6 @@
     "errorBody": "Please try again. If it keeps happening, let us know.",
     "tryAgain": "Try again"
   },
-
   "days": {
     "sunday": "Sunday",
     "monday": "Monday",
@@ -314,5 +299,16 @@
     "thursday": "Thursday",
     "friday": "Friday",
     "saturday": "Saturday"
+  },
+  "gallery": {
+    "intro": "Moments from utsav and seva at the mandir. Photographs are shared by devotees and published with the trustees' agreement.",
+    "photoCount": "{count} photographs",
+    "totalNote": "{count} photographs published across all albums.",
+    "openPhoto": "Open photograph",
+    "closePhoto": "Close",
+    "previousPhoto": "Previous photograph",
+    "nextPhoto": "Next photograph",
+    "counter": "{current} of {total}",
+    "consentNote": "If you appear in a photograph here and would prefer not to, tell any volunteer or email us and we will remove it — no explanation needed."
   }
 }

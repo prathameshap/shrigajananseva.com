@@ -52,6 +52,27 @@ const legacyRedirects: { source: string; destination: string }[] = [
 ];
 
 const nextConfig: NextConfig = {
+  /**
+   * Gallery photographs live in the trustees' Google Drive.
+   *
+   * Allowing the host here means `next/image` fetches them server-side and
+   * re-serves optimised WebP from our own origin. That is the whole point:
+   * hotlinking Drive directly would send every visitor's IP to Google and
+   * undo the no-third-party-tracking property the site is built on. It also
+   * sidesteps Drive's hotlink throttling, since only our server fetches.
+   */
+  images: {
+    remotePatterns: [
+      { protocol: "https", hostname: "drive.google.com", pathname: "/thumbnail" },
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
+    ],
+    formats: ["image/webp"],
+    // Drive originals are 2–6 MB; nothing above 1600px is useful in a lightbox.
+    imageSizes: [200, 400, 600],
+    deviceSizes: [640, 828, 1080, 1280, 1600],
+    minimumCacheTTL: 2_592_000,
+  },
+
   async redirects() {
     // 301 rather than `permanent: true`, which emits 308. The spec calls for
     // 301s, the legacy URLs are all GET, and 301 is the status every SEO tool

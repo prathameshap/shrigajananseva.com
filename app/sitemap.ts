@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { library, occasions, site } from "@/lib/content";
+import { albums } from "@/lib/gallery";
 import { locales } from "@/lib/i18n";
 
 /**
@@ -25,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/library/audio", priority: 0.7, changeFrequency: "monthly" },
     { path: "/library/videos", priority: 0.6, changeFrequency: "monthly" },
     { path: "/library/newsletters", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/gallery", priority: 0.6, changeFrequency: "monthly" },
     { path: "/get-involved", priority: 0.8, changeFrequency: "monthly" },
     { path: "/get-involved/students", priority: 0.7, changeFrequency: "monthly" },
     { path: "/donate", priority: 0.9, changeFrequency: "monthly" },
@@ -47,6 +49,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/library/${item.slug}`,
       priority: 0.6,
       changeFrequency: "monthly" as Change,
+    })),
+    ...albums.map((album) => ({
+      path: `/gallery/${album.slug}`,
+      priority: 0.5,
+      changeFrequency: "yearly" as Change,
     })),
   ];
 

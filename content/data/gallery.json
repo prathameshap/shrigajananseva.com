@@ -1,0 +1,207 @@
+{
+  "_editing": "Photo albums. Each photo is a Google Drive file id; images are proxied through next/image so a visitor never contacts Google directly. To refresh after adding photos to Drive, see docs/CONTENT-EDITING.md.",
+  "albums": [
+    {
+      "slug": "guru-pournima-2026",
+      "title": {
+        "en": "Guru Pournima",
+        "mr": "गुरुपौर्णिमा"
+      },
+      "year": 2026,
+      "driveFolderId": "1f-oXiFvcEX6VeHAm8lUoBHacPzkLaGXA",
+      "photos": [
+        {
+          "id": "1Vzm6XJXziLp9X7IgM1pagifNRhzuLLoi"
+        },
+        {
+          "id": "1wmzibYbf7hsvXLb-LG4Em84ZoFpaDT8E"
+        },
+        {
+          "id": "1O7e52DaNt4e4NQVt7vUO0gmK5BQPJsWz"
+        },
+        {
+          "id": "1uPzOdvmS38tNhw5V-jYvUrRsiuDamcxu"
+        },
+        {
+          "id": "1UZJxNh0rmjf7m5rGO_r8vFYoxT_k3jRs"
+        },
+        {
+          "id": "1pfM9mg0TXdTwExGIrzCMulsbs7sGB8RQ"
+        },
+        {
+          "id": "1JP2B0PCXDzNpncIp0prdV9e0ZR8kqnSI"
+        },
+        {
+          "id": "1hPUmYs4Q6-hddzke2y-_KNBhAn2aLN24"
+        },
+        {
+          "id": "1t7Nab4joiaT7YjkakRsWKzYFVpKG_M2-"
+        },
+        {
+          "id": "1CvQOv_wxbJMYijP80PpVaF7dseaFt_z3"
+        },
+        {
+          "id": "1ClwDIJaFwRL_5G3qrUtn_xCex3VXO0eo"
+        },
+        {
+          "id": "1k8GWRmN5-8Mlt2q0OD2T2mZYbB3pRgP8"
+        },
+        {
+          "id": "1NQ-4higPGT4QNhSTP81dFeQ1Dp9gNUnz"
+        },
+        {
+          "id": "1vLsE5j9GqNUp3P7lduFl9BE68_YJa83D"
+        },
+        {
+          "id": "1N-Fhxr8r4W1GIuGEAiZFkhLjrR5tBe4T"
+        },
+        {
+          "id": "14MtXyDrWlvf3G14-EznoT5Hoe5p6Barl"
+        },
+        {
+          "id": "1iNnaIZEn-chrmx-O-qpFD1GzCfdnH_Fc"
+        },
+        {
+          "id": "1G67FQy--XT--F1jjWeaBe54LBUEMYl1i"
+        },
+        {
+          "id": "1leJtpspoNoJ_YwYmsX0smlV1jVkWZlcv"
+        },
+        {
+          "id": "1K4m10ULQpGvEG85vDwJf6y84YDZ1dM60"
+        },
+        {
+          "id": "1pADkH6WqH9WUA0hLm0c35QJWjS-eFGm7"
+        },
+        {
+          "id": "1ZLkHWonNLokJ8f2kM6kMxMcf7TY4Kl5f"
+        },
+        {
+          "id": "1ic6Ny6RXK8NFZ3HeJKRkKlTbG9VIPly2"
+        },
+        {
+          "id": "15SdMnyC9XEX0KjHWzv0-37r1L3t0MA7O"
+        },
+        {
+          "id": "14VBFkXYWTT3-DaaXxQs4ssgwrJm7EX52"
+        },
+        {
+          "id": "1H3sVAH8SxYvusF7lrvcMP4Ib-FYhQpOj"
+        },
+        {
+          "id": "1-jyk5q_T3tUHqQvLmHFktA9SJ06C7J-1"
+        },
+        {
+          "id": "1fb98S0NZ11BZSSaHHa5vIqxCzA9-lW55"
+        },
+        {
+          "id": "1g_jVTJOe_g2gC5bMt0CoZwMyV-DiUR-v"
+        },
+        {
+          "id": "15ZO_TnIod2jkbhRnWlRLtJCiqfkasgfJ"
+        },
+        {
+          "id": "1wrvIdL7kZzQsukoSiWzyk_wBlzLOEyls"
+        },
+        {
+          "id": "1sPkjsyrnVVkkGFSeGmZl6UJTEFooh8Gq"
+        },
+        {
+          "id": "1b14N1Xt66uYhmp-LQsOyQTBLaUienLS2"
+        },
+        {
+          "id": "1bnhRManGAa_wyfY_F_1PDPHlDoZQBv8O"
+        }
+      ]
+    },
+    {
+      "slug": "amba-mahotsav-2026",
+      "title": {
+        "en": "Amba Mahotsav",
+        "mr": "अंबा महोत्सव"
+      },
+      "year": 2026,
+      "driveFolderId": "11n_n2Dmpp9_LL9XaK1VEwdbGdl5WuuE7",
+      "photos": [
+        {
+          "id": "10x-pqAa3911W2B2PMNiJeMT33TzNy2NV"
+        },
+        {
+          "id": "17eD_47g4f0dyBmpPPPLE3lPsoecC4L9K"
+        },
+        {
+          "id": "1syNtkicC0ewvgc1ihjkCWEEWE3umkuUp"
+        },
+        {
+          "id": "1k21VILEEUcdgiFXIw4k0ccIQjI97k_gO"
+        },
+        {
+          "id": "1GavD0hYhJtBteoBVPrw8UvSX6qYNQwBz"
+        },
+        {
+          "id": "1_WvT2wjqND756zGBsbkb9rxfR82uscvr"
+        },
+        {
+          "id": "1_uoLPn9FMcbkknPQcjLf1x6ex7sSMkSP"
+        },
+        {
+          "id": "13hVXgvXX1paH8V0OKcsMhCCJfo1HEyPT"
+        },
+        {
+          "id": "1iBrmB-griUQVF0Wl1KxX_T0irct95xU4"
+        },
+        {
+          "id": "1yHjIsUn_UTHx7V9Ey-pgv7BMccJ44Z8-"
+        },
+        {
+          "id": "1OYoJtzazSS_cm1vHa65XAZX-lansZuzC"
+        },
+        {
+          "id": "1Eqnmsplyq654uPQTJQT8H7RqYd6UQteK"
+        },
+        {
+          "id": "1LIvodR8R0I22HHKzYMhUKY8sD7orSkAN"
+        },
+        {
+          "id": "1ea7s4T-yehm58fd2AIljP3T75mW8bQnq"
+        },
+        {
+          "id": "1Y-T_2l7uAWBm7DkoXhQdVju40gAUo5Ub"
+        },
+        {
+          "id": "1BT_uW6J53eBnYUvtjOfnZFBZrYa9hQUs"
+        },
+        {
+          "id": "1_s93OD7uAqjP8edZGISkLAbaF3Nc7Nt9"
+        },
+        {
+          "id": "1al9SERbvkSs5D4r7dkQXwJVpU6nI4cBK"
+        },
+        {
+          "id": "1JR9R93SQYThpErXpH2b0hH26FUBKaT9d"
+        },
+        {
+          "id": "1_zMMI8J6_dykunqeWPVK23iuKiQaEP39"
+        },
+        {
+          "id": "1qVGtCjFWCeZnsLyBcIqBOk35idCd0TIp"
+        },
+        {
+          "id": "1uJdMu31k1n_9Zn5ZSN4OcAziZiEtTOsA"
+        },
+        {
+          "id": "1ZPbiQd5PNRe3ad_N8OGPv0e8NP7f2Xhq"
+        },
+        {
+          "id": "1HFjT52U0Da2kt-lwCbwt_SkJPIQznBRg"
+        },
+        {
+          "id": "1w_HXZP9SPTqmkD_g1vgjNnfrrRzRoEGD"
+        },
+        {
+          "id": "1MRgUBI6mlEUhUZ7mNrEyql_MOfR3RCN5"
+        }
+      ]
+    }
+  ]
+}

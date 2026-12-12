@@ -1,11 +1,9 @@
 {
   "_note": "Partial Marathi translation. Any key left out here falls back to English automatically — it is safe to translate a few strings at a time. Devotee-facing religious terms have been kept in their familiar Marathi forms. Longer paragraphs are deliberately left untranslated pending trustee review.",
-
   "meta": {
     "siteName": "श्री गजानन सेवा",
     "tagline": "बे एरिया, कॅलिफोर्निया"
   },
-
   "nav": {
     "home": "मुख्यपृष्ठ",
     "about": "आमच्याविषयी",
@@ -20,9 +18,9 @@
     "menu": "मेनू",
     "closeMenu": "मेनू बंद करा",
     "openMenu": "मेनू उघडा",
-    "skipToContent": "मुख्य मजकुराकडे जा"
+    "skipToContent": "मुख्य मजकुराकडे जा",
+    "gallery": "छायाचित्रे"
   },
-
   "navGroups": {
     "aboutSgs": "श्री गजानन सेवा, बे एरिया",
     "maharaj": "श्री गजानन महाराज, शेगाव",
@@ -40,7 +38,6 @@
     "contact": "संपर्क",
     "newsletter": "वृत्तपत्र"
   },
-
   "common": {
     "readMore": "अधिक वाचा",
     "learnMore": "अधिक जाणून घ्या",
@@ -59,7 +56,6 @@
     "language": "भाषा",
     "theme": "रंगसंगती"
   },
-
   "home": {
     "heroEyebrow": "श्री गजानन सेवा · बे एरिया, कॅलिफोर्निया",
     "heroTitle": "गण गण गणात बोते",
@@ -73,7 +69,6 @@
     "donateTitle": "सेवेस हातभार लावा",
     "connectTitle": "संपर्कात रहा"
   },
-
   "visit": {
     "title": "मंदिरास भेट द्या",
     "hours": "दर्शन वेळ",
@@ -86,7 +81,6 @@
     "weeklySchedule": "साप्ताहिक सेवा",
     "parking": "वाहनतळ"
   },
-
   "dailySeva": {
     "title": "दैनंदिन सेवा",
     "scheduleTitle": "दैनंदिन वेळापत्रक",
@@ -95,7 +89,6 @@
     "joinZoom": "Zoom वर सहभागी व्हा",
     "jaapTitle": "नामजप"
   },
-
   "occasions": {
     "title": "उत्सव",
     "upcoming": "आगामी",
@@ -106,7 +99,6 @@
     "addToCalendar": "कॅलेंडरमध्ये जोडा",
     "rsvp": "नोंदणी करा"
   },
-
   "library": {
     "title": "ग्रंथसंग्रह",
     "typeText": "ग्रंथ",
@@ -115,11 +107,9 @@
     "typeNewsletter": "वृत्तपत्रे",
     "readOnline": "ऑनलाइन वाचा"
   },
-
   "getInvolved": {
     "title": "सहभागी व्हा"
   },
-
   "donate": {
     "title": "देणगी",
     "chooseFund": "निधी निवडा",
@@ -129,7 +119,6 @@
     "monthly": "दरमहा",
     "otherWays": "देणगीचे इतर मार्ग"
   },
-
   "connect": {
     "title": "संपर्कात रहा",
     "join": "सहभागी व्हा",
@@ -140,7 +129,6 @@
     "messageLabel": "संदेश",
     "subscribeCta": "नोंदणी करा"
   },
-
   "portal": {
     "title": "माझे खाते",
     "signIn": "साइन इन",
@@ -152,14 +140,12 @@
     "preferences": "पसंती",
     "privacy": "गोपनीयता"
   },
-
   "legal": {
     "privacy": "गोपनीयता धोरण",
     "terms": "वापराच्या अटी",
     "accessibility": "सुलभता विधान",
     "privacyChoices": "आपले गोपनीयता पर्याय"
   },
-
   "footer": {
     "explore": "पहा",
     "participate": "सहभाग",
@@ -167,13 +153,11 @@
     "legalHeading": "कायदेशीर",
     "contactHeading": "संपर्क"
   },
-
   "errors": {
     "notFoundTitle": "हे पृष्ठ सापडले नाही",
     "goHome": "मुख्यपृष्ठावर जा",
     "tryAgain": "पुन्हा प्रयत्न करा"
   },
-
   "days": {
     "sunday": "रविवार",
     "monday": "सोमवार",
@@ -182,5 +166,10 @@
     "thursday": "गुरुवार",
     "friday": "शुक्रवार",
     "saturday": "शनिवार"
+  },
+  "gallery": {
+    "photoCount": "{count} छायाचित्रे",
+    "closePhoto": "बंद करा",
+    "counter": "{total} पैकी {current}"
   }
 }
