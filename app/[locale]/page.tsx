@@ -307,22 +307,36 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </ButtonLink>
           }
         />
+        {/*
+          Placeholder copy, by request, pending trustee-approved wording.
+
+          The real fund names, descriptions and impact lines are untouched in
+          content/data/funds.json and still render on /donate — only these
+          four browsing tiles are stubbed. The layout, link targets and
+          responsive behaviour are unchanged, so the design can still be
+          reviewed against the final structure.
+
+          To restore, swap the three placeholder lines below back to:
+            <h3 className="text-lg">{t(fund.title, locale)}</h3>
+            <p className="mt-2 text-sm text-muted">{t(fund.description, locale)}</p>
+            {fund.suggested[0] ? (
+              <p className="mt-4 text-sm font-semibold text-accent">
+                {t(fund.suggested[0].impact, locale)}
+              </p>
+            ) : null}
+        */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {funds.slice(0, 4).map((fund) => (
+          {funds.slice(0, 4).map((fund, index) => (
             <Card key={fund.slug} interactive className="p-6">
               <Link href={localePath(locale, `/donate?fund=${fund.slug}`)} className="block">
-                <h3 className="text-lg">{t(fund.title, locale)}</h3>
-                <p className="mt-2 text-sm text-muted">{t(fund.description, locale)}</p>
-                {/*
-                  Impact line without the amount. Naming a figure here reads
-                  as a price on the tile; the suggested amounts belong on
-                  /donate, where the visitor is actually choosing one.
-                */}
-                {fund.suggested[0] ? (
-                  <p className="mt-4 text-sm font-semibold text-accent">
-                    {t(fund.suggested[0].impact, locale)}
-                  </p>
-                ) : null}
+                <h3 className="text-lg text-muted italic">Heading {index + 1}</h3>
+                <p className="mt-2 text-sm text-muted italic">
+                  Placeholder description. Two lines of copy describing what this fund pays for
+                  and who it reaches.
+                </p>
+                <p className="mt-4 text-sm font-semibold text-muted italic">
+                  Placeholder impact line
+                </p>
               </Link>
             </Card>
           ))}
