@@ -313,9 +313,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Link href={localePath(locale, `/donate?fund=${fund.slug}`)} className="block">
                 <h3 className="text-lg">{t(fund.title, locale)}</h3>
                 <p className="mt-2 text-sm text-muted">{t(fund.description, locale)}</p>
+                {/*
+                  Impact line without the amount. Naming a figure here reads
+                  as a price on the tile; the suggested amounts belong on
+                  /donate, where the visitor is actually choosing one.
+                */}
                 {fund.suggested[0] ? (
                   <p className="mt-4 text-sm font-semibold text-accent">
-                    ${fund.suggested[0].amount} — {t(fund.suggested[0].impact, locale)}
+                    {t(fund.suggested[0].impact, locale)}
                   </p>
                 ) : null}
               </Link>
