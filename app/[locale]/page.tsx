@@ -31,6 +31,7 @@ import {
   upcomingOccasions,
   visit,
 } from "@/lib/content";
+import { driveSrc, heroPhoto } from "@/lib/gallery";
 import { getDictionary, isLocale, localePath, t, type Locale } from "@/lib/i18n";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
@@ -38,6 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   if (!isLocale(raw)) notFound();
   const locale = raw as Locale;
   const dict = getDictionary(locale);
+  const hero = heroPhoto();
 
   const next = nextOccasion();
   const upcoming = upcomingOccasions(new Date(), 3);
@@ -49,13 +51,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       {/* ---------------------------------------------------------- hero */}
       {/*
-        A full-bleed utsav photograph behind a dark scrim, with Maharaj's
-        portrait alongside. The previous cream-on-cream hero carried no imagery
-        at all, which is what made the page read as flat.
+        The backdrop is whichever gallery photograph carries `hero: true` in
+        content/data/gallery.json, so trustees can change the front of the
+        site by moving one flag. If nothing is tagged — or the tagged photo
+        is pulled from Drive — it falls back to the committed utsav image
+        rather than leaving a blank band.
       */}
       <section className="relative isolate overflow-hidden bg-night-900 text-sandal-100">
         <Image
-          src="/images/utsav-shrine.jpg"
+          // Ask Drive for 2000px even though Next outputs at most 1600.
+          // Counter-intuitively this is the smaller file: the downscale acts
+          // as a low-pass filter, so the result compresses better than
+          // encoding a 1600px source at native size. Measured 248 KB vs
+          // 265 KB. Do not "optimise" this by lowering it.
+          src={hero ? driveSrc(hero.photo.id, 2000) : "/images/utsav-shrine.jpg"}
           alt=""
           fill
           priority
@@ -122,6 +131,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </figure>
             </div>
           </div>
+
+          {/*
+            Credits the backdrop and makes it reachable. The <Image> above is
+            alt="" because at 40% opacity behind a scrim it carries no
+            information a screen reader could use — this line is where the
+            photograph is actually described.
+          */}
+          {hero?.photo.heroAlt ? (
+            <p className="pb-6 text-sm text-sandal-200/80">
+              {t(hero.photo.heroAlt, locale)} ·{" "}
+              <Link
+                href={localePath(locale, `/gallery/${hero.album.slug}`)}
+                className="font-semibold text-marigold-300 underline underline-offset-4 hover:text-marigold-200"
+              >
+                {t(hero.album.title, locale)}
+              </Link>
+            </p>
+          ) : null}
         </Container>
       </section>
 

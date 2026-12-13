@@ -133,6 +133,30 @@ stores only the file IDs and fetches the pictures itself.
 3. Add a new album to `content/data/gallery.json`, copying the shape of an
    existing one. Each photo is just `{ "id": "THE_FILE_ID" }`.
 
+### Change the big picture on the home page
+
+In `content/data/gallery.json`, exactly one photo carries `"hero": true`. That
+photo is the backdrop across the top of the home page. To change it, move
+these lines onto a different photo:
+
+```json
+{
+  "id": "THE_FILE_ID",
+  "hero": true,
+  "heroAlt": {
+    "en": "Describe what is happening in the photograph",
+    "mr": "मराठीत वर्णन"
+  }
+}
+```
+
+Pick a **landscape** photograph — portrait ones crop badly in a wide banner.
+The description shows as a caption beneath the hero and links back to its
+album, so write it as a sentence, not a filename.
+
+If no photo is tagged, the home page falls back to the stock utsav picture
+rather than showing an empty band.
+
 Two things worth knowing:
 
 - **Videos are skipped.** The current folders contain 26 `.MOV` files

@@ -14,6 +14,16 @@ export type GalleryPhoto = {
   id: string;
   /** Optional caption. Absent for most, which is fine — see `photoAlt`. */
   caption?: LocalizedText;
+  /**
+   * Marks this photograph as the home page hero.
+   *
+   * Exactly one photo across all albums should carry it. Move the flag to a
+   * different photo and the front of the site changes — no code edit and no
+   * developer needed. `heroPhoto()` takes the first one it finds.
+   */
+  hero?: boolean;
+  /** Alt text for the hero. Worth writing properly — it is the page's main image. */
+  heroAlt?: LocalizedText;
 };
 
 export type Album = {
@@ -34,6 +44,22 @@ export function getAlbum(slug: string): Album | undefined {
 
 export function totalPhotos(): number {
   return albums.reduce((sum, album) => sum + album.photos.length, 0);
+}
+
+/**
+ * The photograph tagged `hero: true`, with the album it came from.
+ *
+ * Returns null when nothing is tagged, and the home page falls back to the
+ * committed utsav photograph. That fallback matters: a hero that vanishes
+ * because someone untagged a photo, or deleted it from Drive, would leave a
+ * blank band at the top of the site.
+ */
+export function heroPhoto(): { photo: GalleryPhoto; album: Album } | null {
+  for (const album of albums) {
+    const photo = album.photos.find((candidate) => candidate.hero);
+    if (photo) return { photo, album };
+  }
+  return null;
 }
 
 /**

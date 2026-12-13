@@ -1,5 +1,5 @@
 {
-  "_editing": "Photo albums. Each photo is a Google Drive file id; images are proxied through next/image so a visitor never contacts Google directly. To refresh after adding photos to Drive, see docs/CONTENT-EDITING.md.",
+  "_editing": "Photo albums. Each photo is a Google Drive file id; images are proxied through next/image so a visitor never contacts Google directly. Exactly one photo carries \"hero\": true — that is the main image on the home page. Move the flag to change it. To refresh after adding photos to Drive, see docs/CONTENT-EDITING.md.",
   "albums": [
     {
       "slug": "guru-pournima-2026",
@@ -14,7 +14,12 @@
           "id": "1Vzm6XJXziLp9X7IgM1pagifNRhzuLLoi"
         },
         {
-          "id": "1wmzibYbf7hsvXLb-LG4Em84ZoFpaDT8E"
+          "id": "1wmzibYbf7hsvXLb-LG4Em84ZoFpaDT8E",
+          "hero": true,
+          "heroAlt": {
+            "en": "Devotees gathered in their hundreds beneath saffron bunting at Guru Pournima",
+            "mr": "गुरुपौर्णिमेला भगव्या पताकांखाली जमलेले शेकडो भाविक"
+          }
         },
         {
           "id": "1O7e52DaNt4e4NQVt7vUO0gmK5BQPJsWz"
