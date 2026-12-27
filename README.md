@@ -69,8 +69,9 @@ English one key at a time, so it can be filled in gradually. A missing
 `America/Los_Angeles`; devotees read from Pune, London and Fremont. Anything
 time-sensitive is a client component so it shows the reader's own clock.
 
-**No cookies means no consent banner.** Analytics are cookieless, the map is
-OpenStreetMap rather than Google, and YouTube is linked rather than embedded.
+**Analytics and embedded services.** Analytics are cookieless, the Visit and
+Contact pages embed Google Maps, and YouTube is linked rather than embedded.
+Google may receive visitor information and set cookies when the map loads.
 Adding Google Analytics or a YouTube iframe would make a consent banner legally
 necessary and undo this.
 

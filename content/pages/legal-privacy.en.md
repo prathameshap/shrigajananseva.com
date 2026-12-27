@@ -2,7 +2,7 @@
 title: Privacy Policy
 eyebrow: Legal
 description: What Shri Gajanan Seva collects, why, how long it is kept, and the rights you have over it under California law.
-updated: 2026-09-19
+updated: 2026-12-27
 ---
 
 Shri Gajanan Seva ("we", "us") is a 501(c)(3) non-profit organisation in San Jose, California. This policy explains what personal information we collect through this website and our activities, why we collect it, and what you can do about it.
@@ -12,6 +12,8 @@ We do not sell or share your personal information. We have never done so and we 
 ## What we collect
 
 **When you browse this website.** Aggregate, cookieless analytics only — page views, approximate region, referring site. No cookies are set for analytics, no advertising identifiers are used, and no profile of you is built. This is why you are not seeing a cookie consent banner.
+
+**When you view the location map.** The Visit and Contact pages embed Google Maps. When the map loads, your browser connects to Google, which may receive your IP address and browser information and may set cookies. Google handles this information under the [Google Privacy Policy](https://policies.google.com/privacy).
 
 **When you subscribe to the newsletter.** Your email address, optionally your name, your language preference, and a record of your consent including its date and time.
 
@@ -50,6 +52,8 @@ We do not use your information for any purpose other than the one you gave it fo
 ## Who else sees it
 
 A small number of service providers process data on our behalf, under contract, and only for the purpose we engaged them for: our website host, our email delivery provider, and our payment processor.
+
+Google also receives information directly from your browser when the embedded location map loads, as described above.
 
 We disclose personal information to no one else, except where we are legally compelled to.
 

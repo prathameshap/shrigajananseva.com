@@ -2,7 +2,7 @@
 title: Your Privacy Choices
 eyebrow: Legal
 description: Exercise your California privacy rights — know, access, correct, delete, or opt out.
-updated: 2026-09-19
+updated: 2026-12-27
 ---
 
 California law gives you specific rights over the personal information we hold about you. This page is how you use them.
@@ -13,7 +13,7 @@ Let us be clear about this first, because it is the question the law is most con
 
 Shri Gajanan Seva does not sell personal information, and does not share it for cross-context behavioural advertising. We never have. There is no opt-out for you to exercise, because there is nothing to opt out of.
 
-This site sets no advertising cookies, uses no third-party trackers, and runs cookieless analytics — which is why you have not been shown a consent banner.
+This site sets no advertising cookies and runs cookieless analytics. The Visit and Contact pages embed Google Maps, and Google may receive information from your browser and set cookies when the map loads. See our [Privacy Policy](/legal/privacy) for details.
 
 ## What you can ask us to do
 

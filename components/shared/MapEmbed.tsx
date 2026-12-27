@@ -3,24 +3,19 @@ import { ButtonLink } from "@/components/ui";
 import { site } from "@/lib/content";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
-/**
- * Location map — new to the site; the old contact page had none.
- *
- * Uses OpenStreetMap rather than Google Maps for one reason: no third-party
- * tracking cookie, which is what lets the whole site run without a cookie
- * consent banner.
- */
+/** Location map embedded from Google Maps; the public embed needs no API key. */
 export function MapEmbed({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const { latitude, longitude, mapQuery } = site.address;
-  const delta = 0.006;
-  const bbox = [longitude - delta, latitude - delta / 2, longitude + delta, latitude + delta / 2]
-    .map((value) => value.toFixed(5))
-    .join(",");
-
-  const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${latitude},${longitude}`;
+  const { mapQuery } = site.address;
+  const embedParams = new URLSearchParams({
+    q: mapQuery,
+    z: "16",
+    hl: locale,
+    output: "embed",
+  });
+  const embedUrl = `https://www.google.com/maps?${embedParams.toString()}`;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(mapQuery)}`;
-  const osmUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
 
   return (
     <div className="flex flex-col gap-4">
@@ -29,8 +24,9 @@ export function MapEmbed({ locale }: { locale: Locale }) {
           src={embedUrl}
           title={dict.visit.mapLabel}
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          className="h-80 w-full border-0 sm:h-96"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+          className="location-map h-80 w-full border-0 sm:h-96"
         />
       </div>
       <div className="flex flex-wrap gap-3">
@@ -38,8 +34,8 @@ export function MapEmbed({ locale }: { locale: Locale }) {
           <Icon.MapPin className="h-4 w-4" />
           {dict.visit.getDirections}
         </ButtonLink>
-        <ButtonLink href={osmUrl} external variant="secondary">
-          View larger map
+        <ButtonLink href={mapUrl} external variant="secondary">
+          {locale === "mr" ? "Google Maps मध्ये उघडा" : "Open in Google Maps"}
         </ButtonLink>
       </div>
     </div>
