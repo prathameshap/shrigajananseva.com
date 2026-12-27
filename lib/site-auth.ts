@@ -73,8 +73,13 @@ export function checkGate(request: Request): GateResult {
   const credentials = parseBasic(request.headers.get("authorization"));
   if (!credentials) return { allow: false, reason: "unauthorized" };
 
-  const ok = safeEqual(credentials.user, user) && safeEqual(credentials.pass, password);
-  return ok ? { allow: true } : { allow: false, reason: "unauthorized" };
+  const trustee = safeEqual(credentials.user, user) && safeEqual(credentials.pass, password);
+  // Independently revocable presentation login. It never enables an
+  // otherwise unconfigured deployment or replaces the trustees' password.
+  const committeePassword = process.env.COMMITTEE_PASSWORD;
+  const committee = committeePassword && credentials.user === "committee"
+    && safeEqual(credentials.pass, committeePassword);
+  return trustee || committee ? { allow: true } : { allow: false, reason: "unauthorized" };
 }
 
 /** Shown when the visitor dismisses the browser's credential dialog. */

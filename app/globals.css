@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./reader.css";
 
 /* ==========================================================================
    Shri Gajanan Seva — design tokens
@@ -25,8 +26,8 @@
   --color-saffron-300: #ff9c63;
   --color-saffron-400: #fb7a2f;
   --color-saffron-500: #dc4d04; /* exact brand orange */
-  --color-saffron-600: #bd4103; /* button fill — white text clears 5:1 */
-  --color-saffron-700: #963303; /* body-safe on cream */
+  --color-saffron-600: #ca4002;
+  --color-saffron-700: #a02c02;
   --color-saffron-800: #762903;
 
   --color-sandal-50: #fffaf2;
@@ -68,8 +69,8 @@
 
   /* Deep indigo-night, for full-bleed contrast bands. */
   --color-night-700: #262b45;
-  --color-night-800: #1a1e33;
-  --color-night-900: #121524;
+  --color-night-800: #38204c;
+  --color-night-900: #260f35;
 
   --color-ink-400: #947c68;
   --color-ink-500: #75604d;
@@ -112,73 +113,54 @@
 }
 
 /* --- light (default) ----------------------------------------------------- */
-:root {
-  --sgs-canvas: #fffaf2;
+:root,
+:root[data-theme="light"] {
+  --sgs-canvas: #fff9ed;
   --sgs-surface: #ffffff;
-  --sgs-surface-raised: #fff3e2;
-  --sgs-hairline: #f0dcc0;
-  --sgs-body: #4a3a2e;
-  --sgs-muted: #6d5947;
-  --sgs-heading: #8c1420;
-  --sgs-brand: #bd4103;
-  --sgs-brand-soft: #ffe4d1;
-  --sgs-accent: #963303;
-  --sgs-accent-soft: #fff4ec;
-  --sgs-onbrand: #fffaf2;
+  --sgs-surface-raised: #ffedcd;
+  --sgs-hairline: #efd3ae;
+  --sgs-body: #37222c;
+  --sgs-muted: #63515a;
+  --sgs-heading: #83102c;
+  --sgs-brand: #bd3600;
+  --sgs-brand-soft: #ffe2c5;
+  --sgs-accent: #006d70;
+  --sgs-accent-soft: #daf5ef;
+  --sgs-onbrand: #ffffff;
+  --sgs-welcome: radial-gradient(ellipse at 81% 50%, #ffcc74, transparent 55%),
+    linear-gradient(115deg, #fffaf1 24%, #ffefcb 67%, #ffdc96);
   color-scheme: light;
 }
 
-/* --- dark ---------------------------------------------------------------- */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sgs-canvas: #17120d;
-    --sgs-surface: #221a13;
-    --sgs-surface-raised: #2e231a;
-    --sgs-hairline: #4d3a28;
-    --sgs-body: #f0dfcb;
-    --sgs-muted: #c8ae92;
-    --sgs-heading: #ffd15c;
-    --sgs-brand: #ff9c63;
-    --sgs-brand-soft: #4a1c08;
-    --sgs-accent: #ffb383;
-    --sgs-accent-soft: #3a1a08;
-    --sgs-onbrand: #17120d;
-    color-scheme: dark;
+@layer base {
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+    }
   }
 }
 
-/* Explicit toggle always wins over the media query, in both directions. */
-:root[data-theme="light"] {
-  --sgs-canvas: #fffaf2;
-  --sgs-surface: #ffffff;
-  --sgs-surface-raised: #fff3e2;
-  --sgs-hairline: #f0dcc0;
-  --sgs-body: #4a3a2e;
-  --sgs-muted: #6d5947;
-  --sgs-heading: #8c1420;
-  --sgs-brand: #bd4103;
-  --sgs-brand-soft: #ffe4d1;
-  --sgs-accent: #963303;
-  --sgs-accent-soft: #fff4ec;
-  --sgs-onbrand: #fffaf2;
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --sgs-canvas: #17120d;
-  --sgs-surface: #221a13;
-  --sgs-surface-raised: #2e231a;
-  --sgs-hairline: #4d3a28;
-  --sgs-body: #f0dfcb;
-  --sgs-muted: #c8ae92;
-  --sgs-heading: #ffd15c;
-  --sgs-brand: #ff9c63;
-  --sgs-brand-soft: #4a1c08;
-  --sgs-accent: #ffb383;
-  --sgs-accent-soft: #3a1a08;
-  --sgs-onbrand: #17120d;
+@utility temple-dark {
+  --sgs-canvas: #1d1225;
+  --sgs-surface: #291b34;
+  --sgs-surface-raised: #382242;
+  --sgs-hairline: #624463;
+  --sgs-body: #fff0df;
+  --sgs-muted: #dec9d7;
+  --sgs-heading: #ffe3a1;
+  --sgs-brand: #ffab61;
+  --sgs-brand-soft: #4a1b12;
+  --sgs-accent: #6fe5dc;
+  --sgs-accent-soft: #133838;
+  --sgs-onbrand: #1d1225;
+  --sgs-welcome: radial-gradient(ellipse at 81% 55%, #883813, transparent 55%), #251329;
   color-scheme: dark;
 }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @apply temple-dark; }
+}
+:root[data-theme="dark"] { @apply temple-dark; }
 
 /* ==========================================================================
    Base

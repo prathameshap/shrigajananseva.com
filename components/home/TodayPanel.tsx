@@ -50,6 +50,7 @@ export function TodayPanel({
   zoomUrl,
   scheduleHref,
   labels,
+  compact,
 }: {
   locale: Locale;
   slots: PanelSlot[];
@@ -57,6 +58,7 @@ export function TodayPanel({
   zoomUrl: string | null;
   scheduleHref: string;
   labels: PanelLabels;
+  compact?: boolean;
 }) {
   const [now, setNow] = useState<Date | null>(null);
   const [zone, setZone] = useState(mandirTimezone);
@@ -88,11 +90,35 @@ export function TodayPanel({
   // without any live/next emphasis rather than guessing and flickering.
   const settled = now !== null;
 
+  if (compact) {
+    const slot = settled ? live ?? next : undefined;
+    const joinUrl = settled && broadcasting ? zoomUrl : null;
+    const Glyph = joinUrl ? Icon.Video : Icon.Clock;
+    const contents = (
+      <>
+        <Glyph className="quick-icon" />
+        <span>
+          <strong>{joinUrl ? labels.joinZoom : labels.todayTitle}</strong>
+          <span>
+            {slot ? `${formatTime(slot.start, locale, zone)} · ${slot.title}`
+              : settled ? labels.concluded : labels.viewFullSchedule}
+          </span>
+        </span>
+        <Icon.ChevronRight className="size-5" />
+      </>
+    );
+    return joinUrl ? (
+      <a href={joinUrl} data-zoom="join" target="_blank" rel="noopener noreferrer">{contents}</a>
+    ) : (
+      <Link href={scheduleHref}>{contents}</Link>
+    );
+  }
+
   return (
     <div className="flex flex-col gap-5">
       {settled && broadcasting ? (
         <Card className="border-night-700 bg-night-800 p-6 text-sandal-100 shadow-lift">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
             <div className="flex items-start gap-4">
               <span className="mt-1.5">
                 <LiveDot />
@@ -111,6 +137,7 @@ export function TodayPanel({
             {zoomUrl ? (
               <a
                 href={zoomUrl}
+                data-zoom="join"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex shrink-0 items-center gap-2 rounded-full bg-marigold-400 px-6 py-3 font-semibold text-ink-900 hover:bg-marigold-300"
@@ -156,14 +183,14 @@ export function TodayPanel({
               <li
                 key={slot.slug}
                 className={cx(
-                  "flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-3.5",
+                  "grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 px-3 py-2.5 text-sm sm:flex sm:items-center sm:px-6 sm:text-base",
                   isLive && "bg-accent-soft",
                   isDone && "opacity-55",
                 )}
               >
                 <span
                   className={cx(
-                    "w-24 shrink-0 font-semibold tabular-nums",
+                    "w-20 shrink-0 font-semibold tabular-nums sm:w-24",
                     isLive ? "text-accent" : "text-heading",
                   )}
                   suppressHydrationWarning
@@ -171,7 +198,7 @@ export function TodayPanel({
                   {formatTime(slot.start, locale, zone)}
                 </span>
                 <span className="min-w-0 flex-1 font-medium text-body">{slot.title}</span>
-                <span className="flex items-center gap-2">
+                <span className="col-start-2 flex flex-wrap items-center gap-2">
                   {/*
                     This badge used to be an inert <span>. It is pill-shaped
                     and carries a video icon, so it reads as a button and
@@ -183,6 +210,7 @@ export function TodayPanel({
                     zoomUrl ? (
                       <a
                         href={zoomUrl}
+                        data-zoom="join"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${labels.joinZoom} — ${slot.title}`}

@@ -6,8 +6,9 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "@/app/globals.css";
 
 import { HeaderShell } from "@/components/site/HeaderShell";
+import { PageReader } from "@/components/site/PageReader";
 import { SiteFooter } from "@/components/site/SiteFooter";
-import { site } from "@/lib/content";
+import { liveSocial, site } from "@/lib/content";
 import { getDictionary, isLocale, localeTags, locales, type Locale } from "@/lib/i18n";
 import { organizationJsonLd } from "@/lib/seo";
 
@@ -36,8 +37,8 @@ export function generateStaticParams() {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fffcf7" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a120e" },
+    { media: "(prefers-color-scheme: light)", color: "#fff9ed" },
+    { media: "(prefers-color-scheme: dark)", color: "#1d1225" },
   ],
   // No maximum-scale: pinch-zoom must keep working at 200%+.
   width: "device-width",
@@ -115,12 +116,15 @@ export default async function LocaleLayout({
           }}
         />
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body className="site-shell">
         <HeaderShell locale={typedLocale} />
-        <main id="main" className="flex-1">
+        <PageReader
+          locale={typedLocale}
+          social={liveSocial().map(({ id, label, url }) => ({ id, label, url }))}
+          footer={<SiteFooter locale={typedLocale} />}
+        >
           {children}
-        </main>
-        <SiteFooter locale={typedLocale} />
+        </PageReader>
 
         {/*
           Vercel Analytics and Speed Insights set no cookies and build no

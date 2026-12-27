@@ -100,11 +100,13 @@ export function SiteHeader({
     const header = headerRef.current;
     if (!header) return;
 
-    const publish = () =>
+    const publish = () => {
+      if (window.matchMedia("(min-width: 64rem)").matches) setDrawerOpen(false);
       document.documentElement.style.setProperty(
         "--header-h",
         `${header.getBoundingClientRect().height}px`,
       );
+    };
 
     publish();
     const observer = new ResizeObserver(publish);
@@ -119,14 +121,14 @@ export function SiteHeader({
     <>
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-hairline bg-canvas/95 backdrop-blur supports-[backdrop-filter]:bg-canvas/80"
+      className="site-header sticky top-0 z-50 shrink-0 border-b border-hairline bg-surface"
     >
       <a href="#main" className="skip-link">
         {labels.skipToContent}
       </a>
 
       {/* Utility bar — hours, phone, language, account */}
-      <div className="hidden border-b border-hairline/70 bg-surface-raised lg:block">
+      <div className="utility-bar hidden lg:block">
         <Container width="wide">
           <div className="flex h-10 items-center justify-between text-sm">
             <div className="flex items-center gap-5">
@@ -152,7 +154,9 @@ export function SiteHeader({
                 <Icon.Phone className="h-4 w-4" />
                 {phone}
               </a>
-              <span className="h-4 w-px bg-hairline" aria-hidden="true" />
+              <Link href={`/${locale}/portal`} className="inline-flex items-center gap-1.5">
+                <Icon.Users className="size-4" /> {labels.portal}
+              </Link>
               <LanguageToggle locale={locale} label={labels.language} />
               <ThemeToggle
                 label={labels.theme}
@@ -167,7 +171,7 @@ export function SiteHeader({
 
       {/* Main bar */}
       <Container width="wide">
-        <div className="flex h-18 items-center justify-between gap-4 py-3">
+        <div className="flex h-16 items-center justify-between gap-2 sm:h-19 sm:gap-3">
           {/*
             min-w-0 is load-bearing. A flex item defaults to min-width:auto and
             so refuses to shrink below its content, which pushed the wordmark
@@ -177,7 +181,11 @@ export function SiteHeader({
           */}
           <Link
             href={`/${locale}`}
-            className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
+            className="group flex min-w-0 items-center gap-1.5 sm:gap-3"
+            onClick={() => {
+              setDrawerOpen(false);
+              if (pathname === `/${locale}`) document.getElementById("main")?.focus({ preventScroll: true });
+            }}
             aria-label={labels.siteName}
           >
             <Image
@@ -186,13 +194,13 @@ export function SiteHeader({
               width={127}
               height={105}
               priority
-              className="h-11 w-auto shrink-0"
+              className="h-9 w-auto shrink-0 sm:h-12"
             />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate font-display text-lg text-heading sm:text-xl lg:text-[1.35rem]">
+              <span className="block font-display text-[clamp(.9rem,4vw,1.25rem)] font-semibold text-heading">
                 {labels.siteName}
               </span>
-              <span className="block truncate text-[0.7rem] tracking-[0.1em] text-saffron-700 uppercase sm:text-xs">
+              <span className="block truncate text-[0.68rem] tracking-[0.14em] text-brand uppercase sm:text-xs">
                 {labels.tagline}
               </span>
             </span>
@@ -201,8 +209,7 @@ export function SiteHeader({
           <nav
             ref={navRef}
             aria-label="Primary"
-            // Tighter padding at lg where the row is most crowded, relaxing at xl.
-            className="hidden min-w-0 shrink items-center gap-0.5 lg:flex [&_a]:px-2.5 [&_button]:px-2.5 xl:[&_a]:px-3.5 xl:[&_button]:px-3.5"
+            className="primary-nav hidden items-center whitespace-nowrap lg:flex"
           >
             {nav.map((item) => {
               const active = isActive(item.href);
@@ -264,22 +271,19 @@ export function SiteHeader({
 
           <div className="flex shrink-0 items-center gap-2">
             <Link
-              href={`/${locale}/portal`}
-              className="hidden rounded-full border border-hairline px-4 py-2 font-medium text-heading hover:border-gold-400 hover:bg-surface-raised lg:inline-flex"
-            >
-              {labels.portal}
-            </Link>
-            <Link
               href={`/${locale}/donate`}
-              className="inline-flex items-center gap-2 rounded-full bg-saffron-600 px-5 py-2.5 font-semibold text-sandal-50 shadow-soft hover:bg-saffron-700"
+              aria-label={labels.donate}
+              onClick={() => setDrawerOpen(false)}
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full bg-saffron-600 px-2 text-sm font-semibold text-white shadow-soft hover:bg-saffron-700 sm:px-5 sm:text-base"
             >
-              <Icon.Heart className="h-4 w-4" />
-              {labels.donate}
+              <Icon.Heart className="size-5" />
+              <span className="hidden min-[390px]:inline">{labels.donate}</span>
             </Link>
             <button
               type="button"
               className="rounded-full border border-hairline p-2.5 text-heading lg:hidden"
               aria-expanded={drawerOpen}
+              aria-label={drawerOpen ? labels.closeMenu : labels.openMenu}
               aria-controls="mobile-nav"
               onClick={() => setDrawerOpen((open) => !open)}
             >
@@ -294,33 +298,26 @@ export function SiteHeader({
       </Container>
       </header>
 
-      {/*
-        The drawer sits outside the <header>. That placement is load-bearing.
-
-        The header carries `backdrop-blur`. A computed `backdrop-filter` other
-        than `none` makes an element the containing block for its fixed-position
-        descendants, so while this markup lived inside the header, `top` and
-        `bottom` resolved against the header's own box instead of the viewport
-        — giving the panel a height of about 1px. The button toggled, but
-        nothing appeared.
-      */}
+      {/* Keep the fixed drawer outside the header's stacking context. */}
       {drawerOpen ? (
         <div
           id="mobile-nav"
           className="fixed inset-x-0 bottom-0 top-[var(--header-h,4.5rem)] z-40 overflow-y-auto border-t border-hairline bg-canvas lg:hidden"
         >
           <Container>
-            <nav aria-label="Primary mobile" className="flex flex-col gap-1 py-6">
+            <nav aria-label="Primary mobile" className="flex flex-col py-3"
+              onClick={(event) => {
+                if (event.target instanceof Element && event.target.closest("a")) setDrawerOpen(false);
+              }}>
               {nav.map((item) => (
-                <div key={item.href} className="border-b border-hairline/70 pb-2">
-                  <Link
-                    href={item.href}
-                    className="block py-3 text-lg font-semibold text-heading"
-                  >
-                    {item.label}
-                  </Link>
+                <div key={item.href} className="relative border-b border-hairline">
+                  <Link href={item.href} className="block py-2.5 pr-12 font-semibold text-heading">{item.label}</Link>
                   {item.children?.length ? (
-                    <div className="flex flex-col pb-2 pl-3">
+                    <details name="mobile-group">
+                      <summary aria-label={item.label} className="absolute top-0 right-0 grid size-11 cursor-pointer list-none place-items-center text-brand">
+                        <Icon.ChevronDown className="size-5" />
+                      </summary>
+                      <div className="flex flex-col pb-2 pl-3">
                       {item.children.map((child) => (
                         <Link
                           key={child.href}
@@ -330,7 +327,8 @@ export function SiteHeader({
                           {child.label}
                         </Link>
                       ))}
-                    </div>
+                      </div>
+                    </details>
                   ) : null}
                 </div>
               ))}
@@ -342,7 +340,7 @@ export function SiteHeader({
                 {labels.portal}
               </Link>
 
-              <div className="mt-6 flex items-center justify-between border-t border-hairline pt-5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-1 border-t border-hairline pt-3">
                 <LanguageToggle locale={locale} label={labels.language} />
                 <ThemeToggle
                   label={labels.theme}
