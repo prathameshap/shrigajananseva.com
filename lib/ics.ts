@@ -9,6 +9,7 @@
 
 import { site, type Occasion } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
+import { dateKeyInZone } from "@/lib/datetime";
 
 function stamp(value: Date): string {
   return value.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -41,6 +42,23 @@ function fold(line: string): string {
   return parts.join("\r\n");
 }
 
+function calendarDates(occasion: Occasion): string[] {
+  if (!occasion.allDay) {
+    return [
+      `DTSTART:${stamp(new Date(occasion.start))}`,
+      `DTEND:${stamp(new Date(occasion.end))}`,
+    ];
+  }
+  // All-day calendar entries end on the day after the last day of the occasion.
+  const start = dateKeyInZone(new Date(occasion.start), site.timezone);
+  const end = new Date(`${dateKeyInZone(new Date(occasion.end), site.timezone)}T00:00:00Z`);
+  end.setUTCDate(end.getUTCDate() + 1);
+  return [
+    `DTSTART;VALUE=DATE:${start.replace(/-/g, "")}`,
+    `DTEND;VALUE=DATE:${end.toISOString().slice(0, 10).replace(/-/g, "")}`,
+  ];
+}
+
 function eventLines(occasion: Occasion, locale: Locale): string[] {
   const url = `${site.url}/${locale}/occasions/${occasion.slug}`;
   const description = [
@@ -58,8 +76,7 @@ function eventLines(occasion: Occasion, locale: Locale): string[] {
     "BEGIN:VEVENT",
     `UID:${occasion.slug}@shrigajananseva.org`,
     `DTSTAMP:${stamp(new Date())}`,
-    `DTSTART:${stamp(new Date(occasion.start))}`,
-    `DTEND:${stamp(new Date(occasion.end))}`,
+    ...calendarDates(occasion),
     `SUMMARY:${escapeText(t(occasion.title, locale))}`,
     `DESCRIPTION:${escapeText(description)}`,
     `LOCATION:${escapeText(`${occasion.locationName}, ${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}`)}`,

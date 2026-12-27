@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/icons";
 import { Badge, Card, cx } from "@/components/ui";
 import { LocalTime } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import { capacityState, placesLeft, site, type Occasion } from "@/lib/content";
 import { getDictionary, localePath, t, type Locale } from "@/lib/i18n";
 
@@ -64,9 +65,13 @@ export function OccasionCard({
 
       <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold text-accent">
         <Icon.Calendar className="h-4 w-4" />
-        <LocalTime iso={occasion.start} locale={locale} serverZone={site.timezone} mode="date" />
-        <span aria-hidden="true">·</span>
-        <LocalTime iso={occasion.start} locale={locale} serverZone={site.timezone} mode="time" />
+        <OccasionDate occasion={occasion} locale={locale} serverZone={site.timezone} mode="date" />
+        {!occasion.allDay ? (
+          <>
+            <span aria-hidden="true">·</span>
+            <LocalTime iso={occasion.start} locale={locale} serverZone={site.timezone} mode="time" />
+          </>
+        ) : null}
         {!occasion.dateConfirmed ? (
           <span className="font-normal text-muted italic">(date to be confirmed)</span>
         ) : null}

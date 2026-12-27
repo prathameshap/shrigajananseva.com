@@ -58,7 +58,9 @@ export function LibraryCard({ item, locale }: { item: LibraryItem; locale: Local
             ? dict.common.listen
             : item.type === "video"
               ? dict.common.watch
-              : dict.library.readOnline}
+              : !item.fileUrl && item.externalUrl
+                ? dict.common.watch
+                : dict.library.readOnline}
           <Icon.ArrowRight className="h-4 w-4" />
         </Link>
         {!available ? (

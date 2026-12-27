@@ -9,7 +9,7 @@
       "en": "The complete order of daily upasana as it is followed at the mandir — aartis, stotras and the closing prayers, in sequence. If you read one thing, read this.",
       "mr": "मंदिरात पाळली जाणारी संपूर्ण दैनंदिन उपासना — आरत्या, स्तोत्रे व प्रार्थना, क्रमवार."
     },
-    "fileUrl": null,
+    "fileUrl": "/library/upasana-booklet.pdf",
     "featured": true
   },
   {
@@ -21,7 +21,7 @@
       "en": "The stotra recited in praise of Maharaj, with transliteration for those who do not read Devanagari.",
       "mr": "महाराजांच्या स्तुतीपर स्तोत्र."
     },
-    "fileUrl": null,
+    "fileUrl": "/library/shri-gajanan-stotra.pdf",
     "featured": true
   },
   {
@@ -33,7 +33,8 @@
       "en": "Vandana to Shri Ram, recited as part of the daily upasana.",
       "mr": "दैनंदिन उपासनेत म्हटली जाणारी श्रीराम वंदना."
     },
-    "fileUrl": null
+    "fileUrl": "/library/shriram-vandana.pdf",
+    "externalUrl": "https://www.youtube.com/watch?v=h5vcKH08jPY"
   },
   {
     "slug": "pradakshina-and-prasad",
@@ -44,18 +45,30 @@
       "en": "How pradakshina is performed and how prasad is offered and received — written for those doing it for the first time.",
       "mr": "प्रदक्षिणा कशी घालावी व प्रसाद कसा अर्पण करावा."
     },
-    "fileUrl": null
+    "fileUrl": "/library/pradakshina-and-prasad.pdf"
   },
   {
     "slug": "gajanan-vijay-grantha",
     "type": "text",
-    "languages": ["mr"],
+    "languages": ["mr", "en"],
     "title": { "en": "Shri Gajanan Vijay Grantha", "mr": "श्री गजानन विजय ग्रंथ" },
     "description": {
       "en": "The twenty-one chapter life of Maharaj, composed by Saint Dasaganu Maharaj — a disciple of Shri Sai Baba of Shirdi and a poet of considerable gift. It follows Maharaj from his arrival in Shegaon to his Samadhi, and is the text devotees read during parayan.",
       "mr": "संत दासगणू महाराजांनी रचलेला एकवीस अध्यायांचा ग्रंथ — प्रगट दिनापासून समाधीपर्यंतचे महाराजांचे चरित्र."
     },
-    "fileUrl": null,
+    "fileUrl": "/library/gajanan-vijay-grantha-mr.pdf",
+    "editions": [
+      {
+        "language": "mr",
+        "fileUrl": "/library/gajanan-vijay-grantha-mr.pdf",
+        "chapters": ["/library/gajanan-vijay/mr-1.pdf","/library/gajanan-vijay/mr-2.pdf","/library/gajanan-vijay/mr-3.pdf","/library/gajanan-vijay/mr-4.pdf","/library/gajanan-vijay/mr-5.pdf","/library/gajanan-vijay/mr-6.pdf","/library/gajanan-vijay/mr-7.pdf","/library/gajanan-vijay/mr-8.pdf","/library/gajanan-vijay/mr-9.pdf","/library/gajanan-vijay/mr-10.pdf","/library/gajanan-vijay/mr-11.pdf","/library/gajanan-vijay/mr-12.pdf","/library/gajanan-vijay/mr-13.pdf","/library/gajanan-vijay/mr-14.pdf","/library/gajanan-vijay/mr-15.pdf","/library/gajanan-vijay/mr-16.pdf","/library/gajanan-vijay/mr-17.pdf","/library/gajanan-vijay/mr-18.pdf","/library/gajanan-vijay/mr-19.pdf","/library/gajanan-vijay/mr-20.pdf","/library/gajanan-vijay/mr-21.pdf"]
+      },
+      {
+        "language": "en",
+        "fileUrl": "/library/gajanan-vijay-grantha-en.pdf",
+        "chapters": ["/library/gajanan-vijay/en-1.pdf","/library/gajanan-vijay/en-2.pdf","/library/gajanan-vijay/en-3.pdf","/library/gajanan-vijay/en-4.pdf","/library/gajanan-vijay/en-5.pdf","/library/gajanan-vijay/en-6.pdf","/library/gajanan-vijay/en-7.pdf","/library/gajanan-vijay/en-8.pdf","/library/gajanan-vijay/en-9.pdf","/library/gajanan-vijay/en-10.pdf","/library/gajanan-vijay/en-11.pdf","/library/gajanan-vijay/en-12.pdf","/library/gajanan-vijay/en-13.pdf","/library/gajanan-vijay/en-14.pdf","/library/gajanan-vijay/en-15.pdf","/library/gajanan-vijay/en-16.pdf","/library/gajanan-vijay/en-17.pdf","/library/gajanan-vijay/en-18.pdf","/library/gajanan-vijay/en-19.pdf","/library/gajanan-vijay/en-20.pdf","/library/gajanan-vijay/en-21.pdf"]
+      }
+    ],
     "featured": true
   },
   {
@@ -67,7 +80,8 @@
       "en": "The closing aarti of the day, with its full text.",
       "mr": "दिवसाच्या शेवटच्या आरतीचा संपूर्ण पाठ."
     },
-    "fileUrl": null
+    "fileUrl": null,
+    "externalUrl": "https://www.youtube.com/watch?v=k4QKpUMQ9_E"
   },
   {
     "slug": "bhupali-aarti",
@@ -78,7 +92,8 @@
       "en": "The morning waking song, with its full text.",
       "mr": "पहाटेच्या भूपाळीचा संपूर्ण पाठ."
     },
-    "fileUrl": null
+    "fileUrl": null,
+    "externalUrl": "https://www.youtube.com/watch?v=haLzQtx8vdA"
   },
 
   {

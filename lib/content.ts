@@ -65,23 +65,8 @@ export type Site = {
     handle: string | null;
     description?: LocalizedText;
   }[];
-  /**
-   * The daily seva meeting.
-   *
-   * `joinUrl` is deliberately the direct Zoom address rather than the
-   * tinyurl.com/DailySeva short link the community shares. That short link
-   * currently redirects through `redirect.viglink.com`, an affiliate
-   * monetisation tracker, before reaching Zoom — so every devotee opening it
-   * is logged by a third party. Linking it from the site would contradict the
-   * no-third-party-tracking claim in our privacy policy, and adds a hop that
-   * can fail. `shortUrl` is kept for display only: it is the form you can read
-   * out to someone over the phone.
-   */
+  // Public description only. Meeting details live in server environment variables.
   zoom: {
-    joinUrl: string | null;
-    shortUrl: string | null;
-    meetingId: string | null;
-    passcode: string | null;
     note: LocalizedText;
   };
   youtubePlaylistId: string | null;
@@ -98,6 +83,9 @@ export type Occasion = {
   summary: LocalizedText;
   start: string;
   end: string;
+  /** Dates only: the mandir has not announced specific times. */
+  allDay?: boolean;
+  relatedSlugs?: string[];
   dateConfirmed: boolean;
   dateNote?: LocalizedText;
   recurrence?: LocalizedText;
@@ -106,6 +94,7 @@ export type Occasion = {
   rsvpCount: number;
   rsvpOpen: boolean;
   rsvpOpensOn?: string;
+  rsvpNotRequired?: boolean;
   onlineJoin: boolean;
   fundSlug?: string;
   schedule: ScheduleItem[];
@@ -124,6 +113,7 @@ export type LibraryItem = {
   description: LocalizedText;
   fileUrl?: string | null;
   externalUrl?: string | null;
+  editions?: { language: "mr" | "en"; fileUrl: string; chapters: string[] }[];
   durationMinutes?: number;
   publishedOn?: string;
   featured?: boolean;

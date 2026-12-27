@@ -8,6 +8,7 @@
 
 import { liveSocial, site, type Occasion } from "@/lib/content";
 import { t, type Locale } from "@/lib/i18n";
+import { dateKeyInZone } from "@/lib/datetime";
 
 function postalAddress() {
   return {
@@ -74,8 +75,8 @@ export function occasionJsonLd(occasion: Occasion, locale: Locale) {
     "@type": "Event",
     name: t(occasion.title, locale),
     description: t(occasion.summary, locale),
-    startDate: occasion.start,
-    endDate: occasion.end,
+    startDate: occasion.allDay ? dateKeyInZone(new Date(occasion.start), site.timezone) : occasion.start,
+    endDate: occasion.allDay ? dateKeyInZone(new Date(occasion.end), site.timezone) : occasion.end,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: occasion.onlineJoin
       ? "https://schema.org/MixedEventAttendanceMode"

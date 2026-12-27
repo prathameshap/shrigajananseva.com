@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { LocalTime } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import { Badge, ButtonLink, Card, GoldRule } from "@/components/ui";
 import { getOccasion, site } from "@/lib/content";
 import { getDictionary, localePath, t } from "@/lib/i18n";
@@ -70,8 +70,8 @@ export default async function RsvpsPage({
 
                 <p className="mt-1 flex items-center gap-2 text-muted">
                   <Icon.Calendar className="h-4 w-4 text-gold-500" />
-                  <LocalTime
-                    iso={occasion.start}
+                  <OccasionDate
+                    occasion={occasion}
                     locale={locale}
                     serverZone={site.timezone}
                     mode="datetime"

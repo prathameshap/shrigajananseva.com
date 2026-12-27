@@ -17,7 +17,8 @@ import { TodayPanel } from "@/components/home/TodayPanel";
 import { Shrine } from "@/components/home/Shrine";
 import { ConnectStrip } from "@/components/shared/ConnectStrip";
 import { LibraryCard } from "@/components/shared/LibraryCard";
-import { LocalTime, Countdown } from "@/components/shared/LocalTime";
+import { Countdown } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import { OccasionCard } from "@/components/shared/OccasionCard";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 
@@ -51,7 +52,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const today = {
     locale,
     mandirTimezone: site.timezone,
-    zoomUrl: site.zoom.joinUrl,
     scheduleHref: localePath(locale, "/daily-seva"),
     slots: dailySeva.schedule.map((slot) => ({
       slug: slot.slug,
@@ -72,7 +72,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       inPerson: dict.dailySeva.inPerson,
       timezoneNote: dict.common.timezoneNote,
       viewFullSchedule: dict.dailySeva.scheduleTitle,
-      zoomUnavailable: mr ? "Zoom दुव्यासाठी संपर्क करा" : "Zoom link available on request",
+      zoomUnavailable: mr ? "यजमानाची प्रतीक्षा" : "Waiting for the host",
     },
   };
 
@@ -152,8 +152,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
                   <p className="mt-3 flex flex-wrap items-center gap-2 font-semibold text-heading">
                     <Icon.Calendar className="h-5 w-5 text-gold-500" />
-                    <LocalTime
-                      iso={next.start}
+                    <OccasionDate
+                      occasion={next}
                       locale={locale}
                       serverZone={site.timezone}
                       mode="datetime"

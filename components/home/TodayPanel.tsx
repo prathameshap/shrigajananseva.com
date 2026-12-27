@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Icon } from "@/components/icons";
 import { Badge, Card, LiveDot, cx } from "@/components/ui";
+import { useZoomLive, zoomJoinPath } from "@/components/shared/ZoomJoin";
 import {
   dateKeyInZone,
   formatTime,
@@ -47,7 +48,6 @@ export function TodayPanel({
   locale,
   slots,
   mandirTimezone,
-  zoomUrl,
   scheduleHref,
   labels,
   compact,
@@ -55,11 +55,11 @@ export function TodayPanel({
   locale: Locale;
   slots: PanelSlot[];
   mandirTimezone: string;
-  zoomUrl: string | null;
   scheduleHref: string;
   labels: PanelLabels;
   compact?: boolean;
 }) {
+  const zoomUrl = useZoomLive() ? zoomJoinPath(locale) : null;
   const [now, setNow] = useState<Date | null>(null);
   const [zone, setZone] = useState(mandirTimezone);
 
@@ -92,7 +92,7 @@ export function TodayPanel({
 
   if (compact) {
     const slot = settled ? live ?? next : undefined;
-    const joinUrl = settled && broadcasting ? zoomUrl : null;
+    const joinUrl = zoomUrl;
     const Glyph = joinUrl ? Icon.Video : Icon.Clock;
     const contents = (
       <>
@@ -116,7 +116,7 @@ export function TodayPanel({
 
   return (
     <div className="flex flex-col gap-5">
-      {settled && broadcasting ? (
+      {settled && (broadcasting || zoomUrl) ? (
         <Card className="border-night-700 bg-night-800 p-6 text-sandal-100 shadow-lift">
           <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:justify-between">
             <div className="flex items-start gap-4">
@@ -127,10 +127,21 @@ export function TodayPanel({
                 <p className="text-sm font-bold tracking-[0.16em] text-marigold-300 uppercase">
                   {labels.liveNow}
                 </p>
-                <p className="mt-1 font-display text-2xl text-sandal-50">{live.title}</p>
+                <p className="mt-1 font-display text-2xl text-sandal-50">
+                  {broadcasting && live ? live.title : labels.liveNow}
+                </p>
                 <p className="mt-1 text-sandal-200">
-                  {labels.liveNowBody} · {formatTime(live.start, locale, zone)} –{" "}
-                  {formatTime(live.end, locale, zone)}
+                  {zoomUrl
+                    ? labels.liveNowBody
+                    : locale === "mr"
+                      ? "यजमानाने Zoom बैठक सुरू केल्यावर सहभागी होण्याचा दुवा दिसेल."
+                      : "The Join on Zoom button will appear when the host starts the meeting."}
+                  {broadcasting && live ? (
+                    <>
+                      {" "}· {formatTime(live.start, locale, zone)} –{" "}
+                      {formatTime(live.end, locale, zone)}
+                    </>
+                  ) : null}
                 </p>
               </div>
             </div>
@@ -207,7 +218,7 @@ export function TodayPanel({
                     it already looked like.
                   */}
                   {slot.mode !== "in-person" ? (
-                    zoomUrl ? (
+                    zoomUrl && isLive ? (
                       <a
                         href={zoomUrl}
                         data-zoom="join"

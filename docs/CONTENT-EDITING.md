@@ -102,13 +102,18 @@ This one change updates the footer, the Visit page, the Contact page, the open/c
 
 ### Add a Zoom link for daily seva
 
-`content/data/site.json`, the `zoom` section:
+The website checks Zoom itself and only lets visitors join while the host has started the meeting. This applies to both website layouts and every page with a Zoom button. Each click checks the meeting again before redirecting to Zoom. If Zoom cannot be reached or the integration is not configured, joining remains unavailable.
 
-```json
-"joinUrl": "https://us02web.zoom.us/j/000000000",
-```
+1. In the [Zoom App Marketplace](https://marketplace.zoom.us/), create and activate a **Server-to-Server OAuth** app for the temple's Zoom account. Add the `meeting:read:meeting:admin` scope.
+2. In Vercel, add the following server environment variables to each project that serves the website, then redeploy:
+   - `ZOOM_ACCOUNT_ID`, `ZOOM_CLIENT_ID`, and `ZOOM_CLIENT_SECRET` from the Zoom app.
+   - `ZOOM_MEETING_ID`: the daily meeting ID, digits only.
+   - `ZOOM_JOIN_URL` (optional): the direct participant link, used only if Zoom does not return one while the meeting is live.
+3. For local development, put the same values in `.env.local`, which Git ignores.
 
-This switches on the "Join on Zoom" button everywhere, including the **Live now** card that appears automatically on the home page while a seva is in progress.
+Keep meeting details out of `content/data/site.json` and the public GitHub repository. Do not use a `NEXT_PUBLIC_` prefix for these variables.
+
+In Zoom's meeting settings, also disable **Join before host**. This prevents people who saved or received the direct Zoom link from entering before the host starts the meeting. The website cannot disable a direct link that someone already has.
 
 ### Add or change an occasion
 
@@ -118,6 +123,9 @@ The important fields:
 
 - `slug` — the web address. Lowercase, hyphens, no spaces. **Must be unique.**
 - `start` / `end` — `2027-02-23T08:00:00-08:00`. That last part is the timezone: `-08:00` in winter, `-07:00` in summer.
+- `allDay` — optional. Set to `true` when only the dates are known. Set `start` to `00:00:00` on the first day and `end` to `23:59:59` on the last day, in the mandir's timezone. The website and calendar downloads will show dates without times.
+- `relatedSlugs` — optional list of slugs for related occasions, shown as links on the occasion page.
+- `rsvpNotRequired` — optional. Set to `true` for an occasion that needs no registration, to hide the "Registration closed" message.
 - `dateConfirmed` — `false` if the panchang date is not settled. The site then shows "date to be confirmed" and publishes the calendar entry as tentative rather than presenting a guess as fact.
 - `capacity` — a number, or `null` for no limit.
 - `rsvpOpen` — `true` or `false`. No quote marks around these two words.
@@ -199,7 +207,7 @@ Everywhere below shows an honest "not published yet" notice on the live site. Ea
 | Form 990 | `content/data/site.json` | `nonprofit.form990Url` |
 | WhatsApp community invite | `content/data/site.json` | `social` → `whatsapp-group` → `url` |
 | WhatsApp channel invite | `content/data/site.json` | `social` → `whatsapp-channel` → `url` |
-| Daily seva Zoom link | `content/data/site.json` | `zoom.joinUrl` |
+| Daily seva Zoom link | Vercel environment variables | `ZOOM_MEETING_ID`, `ZOOM_JOIN_URL` |
 | Zelle handle | `content/data/giving-methods.json` | `zelle` → `handle` |
 | Venmo handle | `content/data/giving-methods.json` | `venmo` → `handle` |
 | Payment QR images | `content/data/giving-methods.json` | `qrImage` on each |

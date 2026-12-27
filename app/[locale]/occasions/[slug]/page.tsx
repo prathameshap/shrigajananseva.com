@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/site/PageHeader";
-import { LocalTime, Countdown, TimeZoneNote } from "@/components/shared/LocalTime";
+import { Countdown, TimeZoneNote } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import {
   Badge,
   ButtonLink,
@@ -143,16 +145,20 @@ export default async function OccasionDetailPage({ params }: Params) {
                 </ol>
               ) : (
                 <p className="text-muted">
-                  The detailed programme for this occasion has not been published yet.
+                  {locale === "mr"
+                    ? "या कार्यक्रमाचे सविस्तर वेळापत्रक अद्याप प्रकाशित झालेले नाही."
+                    : "The detailed programme for this occasion has not been published yet."}
                 </p>
               )}
 
-              <TimeZoneNote
-                locale={locale}
-                serverZone={site.timezone}
-                template={`Programme times are local to the mandir. ${dict.common.timezoneNote}`}
-                className="mt-5 text-sm text-muted"
-              />
+              {!occasion.allDay || occasion.schedule.length ? (
+                <TimeZoneNote
+                  locale={locale}
+                  serverZone={site.timezone}
+                  template={`Programme times are local to the mandir. ${dict.common.timezoneNote}`}
+                  className="mt-5 text-sm text-muted"
+                />
+              ) : null}
             </section>
 
             {/* Significance */}
@@ -232,8 +238,8 @@ export default async function OccasionDetailPage({ params }: Params) {
                       {dict.common.today === "Today" ? "Date" : "दिनांक"}
                     </dt>
                     <dd className="mt-1 font-semibold text-heading">
-                      <LocalTime
-                        iso={occasion.start}
+                      <OccasionDate
+                        occasion={occasion}
                         locale={locale}
                         serverZone={site.timezone}
                         mode="datetime"
@@ -247,6 +253,29 @@ export default async function OccasionDetailPage({ params }: Params) {
                       ) : null}
                     </dd>
                   </div>
+
+                  {occasion.relatedSlugs?.map((relatedSlug) => {
+                    const related = getOccasion(relatedSlug);
+                    if (!related) return null;
+                    return (
+                      <div key={related.slug}>
+                        <dt className="text-sm font-semibold tracking-wide text-muted uppercase">
+                          {locale === "mr" ? "संबंधित कार्यक्रम" : "Related occasion"}
+                        </dt>
+                        <dd className="mt-1 text-body">
+                          <Link
+                            href={localePath(locale, `/occasions/${related.slug}`)}
+                            className="font-semibold text-brand underline underline-offset-4"
+                          >
+                            {t(related.title, locale)}
+                          </Link>
+                          <span className="mt-1 block text-sm text-muted">
+                            <OccasionDate occasion={related} locale={locale} serverZone={site.timezone} />
+                          </span>
+                        </dd>
+                      </div>
+                    );
+                  })}
 
                   {!occasion.dateConfirmed ? (
                     <div className="rounded-xl bg-accent-soft p-3 text-sm text-accent">
@@ -321,7 +350,7 @@ export default async function OccasionDetailPage({ params }: Params) {
                     </>
                   ) : null}
 
-                  {!isPast && !occasion.rsvpOpen ? (
+                  {!isPast && !occasion.rsvpOpen && !occasion.rsvpNotRequired ? (
                     <p className="rounded-xl bg-surface-raised p-4 text-center text-sm text-muted">
                       {occasion.rsvpOpensOn
                         ? `Registration opens ${new Intl.DateTimeFormat(

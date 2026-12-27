@@ -3,7 +3,8 @@ import { MarkdownPage, markdownMetadata } from "@/components/site/MarkdownPage";
 import { LibraryCard } from "@/components/shared/LibraryCard";
 import { ButtonLink, Card } from "@/components/ui";
 import { Icon } from "@/components/icons";
-import { getLibraryItem, site } from "@/lib/content";
+import { getLibraryItem } from "@/lib/content";
+import { ZoomJoin } from "@/components/shared/ZoomJoin";
 import { getDictionary, localePath } from "@/lib/i18n";
 import { crumbs, localeStaticParams, resolveLocale, type LocaleParams } from "@/lib/route";
 
@@ -39,19 +40,7 @@ export default async function UpasanaPage({ params }: LocaleParams) {
             <p className="mt-2 text-muted">
               Ram Raksha, Maruti Stotra and nam jaap, together on Zoom every morning.
             </p>
-            {site.zoom.joinUrl ? (
-              <ButtonLink href={site.zoom.joinUrl} external className="mt-5 w-full">
-                {dict.dailySeva.joinZoom}
-              </ButtonLink>
-            ) : (
-              <ButtonLink
-                href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Please send me the daily seva Zoom link")}`}
-                variant="secondary"
-                className="mt-5 w-full"
-              >
-                Request the Zoom link
-              </ButtonLink>
-            )}
+            <ZoomJoin locale={locale} label={dict.dailySeva.joinZoom} className="mt-5 w-full" />
           </Card>
 
           <Card className="p-6">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { Icon } from "@/components/icons";
-import { LocalTime } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import { Badge, Card, GoldRule, Placeholder } from "@/components/ui";
 import { getOccasion, site } from "@/lib/content";
 import { getDictionary, localePath, t } from "@/lib/i18n";
@@ -94,8 +94,8 @@ export default async function TicketsPage({
 
                     <p className="mt-1 flex items-center justify-center gap-2 text-muted sm:justify-start">
                       <Icon.Calendar className="h-4 w-4 text-gold-500" />
-                      <LocalTime
-                        iso={occasion.start}
+                      <OccasionDate
+                        occasion={occasion}
                         locale={locale}
                         serverZone={site.timezone}
                         mode="datetime"

@@ -36,7 +36,7 @@ If you cannot read Marathi, use the transliteration in the booklet, or simply li
 
 The Ram Raksha and Maruti Stotra recitation followed by nam jaap happens on Zoom every morning, and is the easiest possible entry point — you need a link and half an hour, and nobody will ask you to speak.
 
-The same Zoom link is used every day. Save it once.
+Use the Join on Zoom button on this page while the meeting is live.
 
 ## Shrungar Seva
 

@@ -3,7 +3,8 @@ import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/site/PageHeader";
 import { LibraryCard } from "@/components/shared/LibraryCard";
 import { ButtonLink, Card, Container, GoldRule, Section, SectionHeader } from "@/components/ui";
-import { dailySeva, libraryByType, site } from "@/lib/content";
+import { dailySeva, libraryByType } from "@/lib/content";
+import { ZoomJoin } from "@/components/shared/ZoomJoin";
 import { getDictionary, localePath, t } from "@/lib/i18n";
 import { crumbs, localeStaticParams, resolveLocale, type LocaleParams } from "@/lib/route";
 
@@ -97,18 +98,7 @@ export default async function NamJaapPage({ params }: LocaleParams) {
             <ButtonLink href={localePath(locale, "/daily-seva")}>
               {dict.dailySeva.scheduleTitle}
             </ButtonLink>
-            {site.zoom.joinUrl ? (
-              <ButtonLink href={site.zoom.joinUrl} variant="secondary" external>
-                {dict.dailySeva.joinZoom}
-              </ButtonLink>
-            ) : (
-              <ButtonLink
-                href={`mailto:${site.contact.email}?subject=${encodeURIComponent("Please send me the daily seva Zoom link")}`}
-                variant="secondary"
-              >
-                Request the Zoom link
-              </ButtonLink>
-            )}
+            <ZoomJoin locale={locale} label={dict.dailySeva.joinZoom} variant="secondary" />
           </div>
         </Card>
       </Section>

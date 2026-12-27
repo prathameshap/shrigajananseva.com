@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Icon } from "@/components/icons";
-import { LocalTime } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import { Badge, ButtonLink, Card, GoldRule, Placeholder } from "@/components/ui";
 import { capacityState, getOccasion, placesLeft, site } from "@/lib/content";
 import { getDictionary, localePath, t } from "@/lib/i18n";
@@ -61,8 +61,8 @@ export default async function RsvpPage({ params }: Params) {
         <GoldRule className="mt-4 max-w-24" />
         <p className="mt-5 flex flex-wrap items-center gap-2 text-muted">
           <Icon.Calendar className="h-4 w-4 text-gold-500" />
-          <LocalTime
-            iso={occasion.start}
+          <OccasionDate
+            occasion={occasion}
             locale={locale}
             serverZone={site.timezone}
             mode="datetime"

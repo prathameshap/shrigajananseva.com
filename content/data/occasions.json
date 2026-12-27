@@ -155,6 +155,37 @@
     "volunteerNeeds": [{ "en": "Sorting seva — 8 volunteers", "slots": 8 }]
   },
   {
+    "slug": "pragat-din-saptah-2027",
+    "type": "utsav",
+    "title": {
+      "en": "Shri Gajanan Maharaj Pragat Din Saptah",
+      "mr": "श्री गजानन महाराज प्रगट दिन सप्ताह"
+    },
+    "summary": {
+      "en": "Join us for the week of devotion from 20 to 26 February 2027, leading up to Shri Gajanan Maharaj Pragat Din on 27 February 2027.",
+      "mr": "२७ फेब्रुवारी २०२७ रोजीच्या श्री गजानन महाराज प्रगट दिन उत्सवापूर्वी, २० ते २६ फेब्रुवारी २०२७ या कालावधीत प्रगट दिन सप्ताहात सहभागी व्हा."
+    },
+    "start": "2027-02-20T00:00:00-08:00",
+    "end": "2027-02-26T23:59:59-08:00",
+    "allDay": true,
+    "relatedSlugs": ["pragat-din-utsav-2027"],
+    "dateConfirmed": true,
+    "locationName": "Shri Gajanan Seva Mandir",
+    "capacity": null,
+    "rsvpCount": 0,
+    "rsvpOpen": false,
+    "rsvpNotRequired": true,
+    "onlineJoin": false,
+    "fundSlug": "utsav",
+    "schedule": [],
+    "significance": {
+      "en": "Pragat Din Saptah is the week of devotion preceding Pragat Din, the day Shri Gajanan Maharaj appeared in Shegaon.",
+      "mr": "श्री गजानन महाराज शेगाव येथे प्रगट झाले तो दिवस म्हणजे प्रगट दिन. त्यापूर्वीच्या एका आठवड्यात प्रगट दिन सप्ताह साजरा केला जातो."
+    },
+    "whatToBring": [],
+    "volunteerNeeds": []
+  },
+  {
     "slug": "pragat-din-utsav-2027",
     "type": "utsav",
     "title": {
@@ -165,12 +196,11 @@
       "en": "The appearance day of Shri Gajanan Maharaj in Shegaon, observed on 23 February 1878. Our largest utsav of the year — palkhi, parayan, mahaprasad and cultural programme.",
       "mr": "श्री गजानन महाराजांचा प्रगट दिन — वर्षातील सर्वात मोठा उत्सव. पालखी, पारायण, महाप्रसाद."
     },
-    "start": "2027-02-23T08:00:00-08:00",
-    "end": "2027-02-23T20:00:00-08:00",
-    "dateConfirmed": false,
-    "dateNote": {
-      "en": "Observance may be moved to the nearest weekend. The final date is confirmed in the January newsletter."
-    },
+    "start": "2027-02-27T00:00:00-08:00",
+    "end": "2027-02-27T23:59:59-08:00",
+    "allDay": true,
+    "relatedSlugs": ["pragat-din-saptah-2027"],
+    "dateConfirmed": true,
     "locationName": "Shri Gajanan Seva Mandir",
     "capacity": 300,
     "rsvpCount": 0,
@@ -178,16 +208,7 @@
     "rsvpOpensOn": "2027-01-05T00:00:00-08:00",
     "onlineJoin": true,
     "fundSlug": "utsav",
-    "schedule": [
-      { "time": "08:00", "label": { "en": "Kakad Aarti and Bhupali" } },
-      { "time": "09:00", "label": { "en": "Abhishek and Shrungar Seva" } },
-      { "time": "10:30", "label": { "en": "Gajanan Vijay Grantha parayan" } },
-      { "time": "12:30", "label": { "en": "Madhyan Aarti" } },
-      { "time": "13:00", "label": { "en": "Mahaprasad" } },
-      { "time": "16:00", "label": { "en": "Palkhi procession" } },
-      { "time": "18:00", "label": { "en": "Cultural programme" } },
-      { "time": "19:30", "label": { "en": "Shejarati" } }
-    ],
+    "schedule": [],
     "significance": {
       "en": "On 23 February 1878, two residents of Shegaon found a young man by the roadside, picking grains from leftover food thrown out after a meal. What looked like madness was detachment. From that day Maharaj remained in Shegaon for thirty-two years, and Pragat Din marks the moment the community first saw him."
     },

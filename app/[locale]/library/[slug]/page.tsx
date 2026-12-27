@@ -6,6 +6,7 @@ import { LibraryCard } from "@/components/shared/LibraryCard";
 import {
   Badge,
   ButtonLink,
+  buttonClass,
   Card,
   Container,
   GoldRule,
@@ -67,7 +68,12 @@ export default async function LibraryItemPage({ params }: Params) {
     newsletter: "/library/newsletters",
   }[item.type];
 
-  const available = item.fileUrl || item.externalUrl;
+  const mr = locale === "mr";
+  const edition = item.editions?.find((e) => e.language === locale);
+  const fileUrl = edition?.fileUrl ?? item.fileUrl;
+  const available = fileUrl || item.externalUrl;
+  const isPdf = Boolean(fileUrl && item.type !== "audio" && item.type !== "video");
+  const videoOnly = Boolean(!fileUrl && item.externalUrl && item.type === "text");
 
   return (
     <>
@@ -83,7 +89,17 @@ export default async function LibraryItemPage({ params }: Params) {
         )}
         breadcrumbLabel={dict.nav.breadcrumb}
         actions={
-          available ? (
+          isPdf && fileUrl ? (
+            <a href={fileUrl} download className={buttonClass("primary")}>
+              <Icon.Download className="h-5 w-5" />
+              {dict.common.downloadPdf}
+            </a>
+          ) : videoOnly && item.externalUrl ? (
+            <ButtonLink href={item.externalUrl} external>
+              <Icon.Video className="h-5 w-5" />
+              {dict.common.watch}
+            </ButtonLink>
+          ) : available ? (
             <ButtonLink
               href={(item.fileUrl ?? item.externalUrl) as string}
               external={Boolean(item.externalUrl)}
@@ -131,6 +147,91 @@ export default async function LibraryItemPage({ params }: Params) {
                 <ButtonLink href={item.externalUrl} external className="mt-5">
                   <Icon.Youtube className="h-5 w-5" />
                   Open the channel
+                </ButtonLink>
+              </Card>
+            ) : null}
+
+            {isPdf && fileUrl ? (
+              <>
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="text-2xl">{dict.library.readOnline}</h2>
+                  <a
+                    href={fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={buttonClass("secondary")}
+                  >
+                    {mr ? "नवीन टॅबमध्ये उघडा" : "Open PDF in a new tab"}
+                  </a>
+                </div>
+                <iframe
+                  src={fileUrl}
+                  title={t(item.title, locale)}
+                  loading="lazy"
+                  className="hidden h-[75vh] min-h-[32rem] w-full rounded-card border border-hairline bg-white md:block"
+                />
+                <Card className="p-6 md:hidden">
+                  <p className="text-muted">
+                    {mr
+                      ? "पुस्तिका वाचण्यासाठी PDF उघडा किंवा डाउनलोड करा."
+                      : "Open the PDF to read this booklet, or download it to read later."}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <a href={fileUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("primary")}>
+                      {dict.library.readOnline}
+                    </a>
+                    <a href={fileUrl} download className={buttonClass("secondary")}>
+                      {dict.common.downloadPdf}
+                    </a>
+                  </div>
+                </Card>
+
+                {item.editions ? (
+                  <section className="mt-10">
+                    <h2 className="text-2xl">{mr ? "संपूर्ण ग्रंथ आणि अध्याय" : "Full book and chapters"}</h2>
+                    <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                      {[...item.editions]
+                        .sort((a, b) => Number(b.language === locale) - Number(a.language === locale))
+                        .map((e) => (
+                          <Card key={e.language} className="p-5">
+                            <h3 className="text-lg">{e.language === "mr" ? "मराठी" : "English"}</h3>
+                            <a
+                              href={e.fileUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-2 inline-block font-semibold text-brand underline underline-offset-4"
+                            >
+                              {mr ? "संपूर्ण ग्रंथ वाचा" : "Read the full book"}
+                            </a>
+                            <ul className="mt-4 grid grid-cols-4 gap-2 min-[400px]:grid-cols-5 sm:grid-cols-4">
+                              {e.chapters.map((chapter, index) => (
+                                <li key={chapter}>
+                                  <a
+                                    href={chapter}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`${e.language === "mr" ? "मराठी" : "English"} — ${mr ? "अध्याय" : "Chapter"} ${index + 1}`}
+                                    className="flex min-h-11 items-center justify-center rounded-lg border border-hairline font-semibold text-heading hover:bg-brand-soft"
+                                  >
+                                    {new Intl.NumberFormat(e.language === "mr" ? "mr-IN" : "en-US").format(index + 1)}
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          </Card>
+                        ))}
+                    </div>
+                  </section>
+                ) : null}
+              </>
+            ) : null}
+
+            {item.type === "text" && item.externalUrl ? (
+              <Card className={isPdf ? "mt-6 p-6" : "p-6"}>
+                <h2 className="text-lg">{mr ? "YouTube वरील व्हिडिओ" : "Watch on YouTube"}</h2>
+                <ButtonLink href={item.externalUrl} external variant="secondary" className="mt-4">
+                  <Icon.Youtube className="h-5 w-5" />
+                  {dict.common.watch}
                 </ButtonLink>
               </Card>
             ) : null}
@@ -203,7 +304,17 @@ export default async function LibraryItemPage({ params }: Params) {
                   ) : null}
                 </dl>
 
-                {available ? (
+                {isPdf && fileUrl ? (
+                  <a href={fileUrl} download className={buttonClass("primary") + " mt-6 w-full"}>
+                    <Icon.Download className="h-4 w-4" />
+                    {dict.common.download}
+                  </a>
+                ) : videoOnly && item.externalUrl ? (
+                  <ButtonLink href={item.externalUrl} external className="mt-6 w-full">
+                    <Icon.Video className="h-4 w-4" />
+                    {dict.common.watch}
+                  </ButtonLink>
+                ) : available ? (
                   <ButtonLink
                     href={(item.fileUrl ?? item.externalUrl) as string}
                     external={Boolean(item.externalUrl)}

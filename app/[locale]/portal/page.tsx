@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { LocalTime, Countdown } from "@/components/shared/LocalTime";
+import { Countdown } from "@/components/shared/LocalTime";
+import { OccasionDate } from "@/components/shared/OccasionDate";
 import { Badge, ButtonLink, Card, GoldRule, Stat } from "@/components/ui";
 import { getOccasion, site, upcomingOccasions } from "@/lib/content";
 import { getDictionary, localePath, t } from "@/lib/i18n";
@@ -106,8 +107,8 @@ export default async function PortalDashboard({
                       </h3>
                       <p className="mt-1 flex flex-wrap items-center gap-2 text-muted">
                         <Icon.Calendar className="h-4 w-4 text-gold-500" />
-                        <LocalTime
-                          iso={occasion.start}
+                        <OccasionDate
+                          occasion={occasion}
                           locale={locale}
                           serverZone={site.timezone}
                           mode="datetime"
@@ -162,8 +163,8 @@ export default async function PortalDashboard({
                 <Card key={occasion.slug} className="flex flex-col p-6">
                   <h3 className="text-lg">{t(occasion.title, locale)}</h3>
                   <p className="mt-1 text-sm font-semibold text-accent">
-                    <LocalTime
-                      iso={occasion.start}
+                    <OccasionDate
+                      occasion={occasion}
                       locale={locale}
                       serverZone={site.timezone}
                       mode="date"
@@ -178,7 +179,7 @@ export default async function PortalDashboard({
                     >
                       {dict.occasions.rsvp}
                     </ButtonLink>
-                  ) : (
+                  ) : occasion.rsvpNotRequired ? null : (
                     <p className="mt-5 text-sm text-muted italic">
                       {dict.occasions.registrationClosed}
                     </p>

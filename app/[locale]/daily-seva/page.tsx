@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/site/PageHeader";
 import { TodayPanel } from "@/components/home/TodayPanel";
+import { ZoomJoin } from "@/components/shared/ZoomJoin";
 import {
   Badge,
   ButtonLink,
   Card,
-  Placeholder,
   Section,
   SectionHeader,
 } from "@/components/ui";
@@ -40,12 +40,7 @@ export default async function DailySevaPage({ params }: LocaleParams) {
         crumbs={crumbs(locale, ["nav.dailySeva", "/daily-seva"])}
         breadcrumbLabel={dict.nav.breadcrumb}
         actions={
-          site.zoom.joinUrl ? (
-            <ButtonLink href={site.zoom.joinUrl} external>
-              <Icon.Video className="h-5 w-5" />
-              {dict.dailySeva.joinZoom}
-            </ButtonLink>
-          ) : undefined
+          <ZoomJoin locale={locale} label={dict.dailySeva.joinZoom} showWaiting={false} />
         }
       />
 
@@ -54,7 +49,6 @@ export default async function DailySevaPage({ params }: LocaleParams) {
         <TodayPanel
           locale={locale}
           mandirTimezone={site.timezone}
-          zoomUrl={site.zoom.joinUrl}
           scheduleHref={localePath(locale, "/daily-seva/upasana")}
           slots={dailySeva.schedule.map((slot) => ({
             slug: slot.slug,
@@ -75,7 +69,7 @@ export default async function DailySevaPage({ params }: LocaleParams) {
             inPerson: dict.dailySeva.inPerson,
             timezoneNote: dict.common.timezoneNote,
             viewFullSchedule: dict.navGroups.upasana,
-            zoomUnavailable: "Zoom link available on request",
+            zoomUnavailable: locale === "mr" ? "यजमानाची प्रतीक्षा" : "Waiting for the host",
           }}
         />
       </Section>
@@ -127,63 +121,7 @@ export default async function DailySevaPage({ params }: LocaleParams) {
             </h2>
             <p className="mt-3 text-muted">{t(site.zoom.note, locale)}</p>
 
-            {site.zoom.joinUrl ? (
-              <>
-                <dl className="mt-5 flex flex-col gap-2 text-muted">
-                  {site.zoom.meetingId ? (
-                    <div className="flex flex-wrap gap-x-3">
-                      <dt className="w-32 shrink-0 font-semibold text-heading">Meeting ID</dt>
-                      <dd className="font-mono tabular-nums">{site.zoom.meetingId}</dd>
-                    </div>
-                  ) : null}
-                  {site.zoom.passcode ? (
-                    <div className="flex flex-wrap gap-x-3">
-                      <dt className="w-32 shrink-0 font-semibold text-heading">Passcode</dt>
-                      <dd className="font-mono">{site.zoom.passcode}</dd>
-                    </div>
-                  ) : null}
-                  {site.zoom.shortUrl ? (
-                    <div className="flex flex-wrap gap-x-3">
-                      <dt className="w-32 shrink-0 font-semibold text-heading">Short link</dt>
-                      {/*
-                        Shown as plain text, not a link. The short link redirects
-                        through an affiliate tracker; the buttons use the direct
-                        Zoom address. This is here for reading out loud.
-                      */}
-                      <dd className="font-mono break-all">
-                        {site.zoom.shortUrl.replace(/^https?:\/\//, "")}
-                      </dd>
-                    </div>
-                  ) : null}
-                </dl>
-                <p className="mt-3 text-sm text-muted">
-                  The short link is easy to say over the phone. The button below goes straight to
-                  Zoom.
-                </p>
-                <ButtonLink href={site.zoom.joinUrl} external className="mt-6 w-full">
-                  {dict.dailySeva.joinZoom}
-                </ButtonLink>
-              </>
-            ) : (
-              <div className="mt-5">
-                <Placeholder
-                  title="The Zoom link is not published on the site yet"
-                  contact={site.contact.email}
-                >
-                  <p>
-                    Daily seva on Zoom is one of the most valuable things this community offers
-                    and it is currently invisible to anyone who is not already on the WhatsApp
-                    group. Add{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-sm">zoom.joinUrl</code>{" "}
-                    to{" "}
-                    <code className="rounded bg-surface px-1.5 py-0.5 text-sm">
-                      content/data/site.json
-                    </code>{" "}
-                    and the join button appears here, on the home page, and in the live-now card.
-                  </p>
-                </Placeholder>
-              </div>
-            )}
+            <ZoomJoin locale={locale} label={dict.dailySeva.joinZoom} className="mt-6 w-full" />
           </Card>
 
           <Card className="bg-surface-raised p-7">
